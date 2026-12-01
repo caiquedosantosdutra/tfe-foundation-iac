@@ -11,6 +11,7 @@ resource "tfe_workspace" "nginx-demo-iac"{
   organization   = tfe_organization.aws.name
   project_id = tfe_project.compute.id
   queue_all_runs = false
+  
   vcs_repo {
     branch         = var.branch
     identifier     = var.repository_name

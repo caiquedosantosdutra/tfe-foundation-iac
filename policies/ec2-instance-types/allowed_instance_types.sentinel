@@ -1,0 +1,28 @@
+import "tfplan/v2" as tfplan
+
+param allowed_types default [
+  "t3.small",
+  "t3.medium",
+]
+
+ec2_instances = filter tfplan.resource_changes as _, rc {
+  rc.type is "aws_instance" and
+  rc.mode is "managed" and
+  (rc.change.actions contains "create" or rc.change.actions contains "update")
+}
+
+validate_instance_types = func() {
+  validated = true
+  for ec2_instances as address, rc {
+    instance_type = rc.change.after.instance_type else ""
+    if instance_type not in allowed_types {
+      print("EC2 instance", address, "has disallowed instance_type", instance_type, "- allowed:", allowed_types)
+      validated = false
+    }
+  }
+  return validated
+}
+
+main = rule {
+  validate_instance_types()
+}
