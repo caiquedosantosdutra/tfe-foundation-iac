@@ -1,0 +1,6 @@
+email = ""
+tfe_hostname = ""
+repository_name = ""
+oauth_token = ""
+aws_tfc_role = ""
+aws_region = ""
